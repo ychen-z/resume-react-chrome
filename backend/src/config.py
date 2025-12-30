@@ -1,0 +1,5 @@
+API_PORT = 8010
+API_HOST = "0.0.0.0"
+ALLOW_ORIGINS = ["*"]
+ALLOW_METHODS = ["*"]
+ALLOW_HEADERS = ["*"]

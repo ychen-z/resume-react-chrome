@@ -1,0 +1,207 @@
+openapi: 3.0.3
+info:
+  title: Job Fit Scoring API
+  version: 0.1.0
+servers:
+  - url: https://api.example.com
+paths:
+  /score:
+    post:
+      summary: 生成评分与解释
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                candidate:
+                  $ref: '#/components/schemas/CandidateProfile'
+                job:
+                  $ref: '#/components/schemas/JobRequirement'
+                weights:
+                  $ref: '#/components/schemas/DimensionWeight'
+              required: [candidate, job]
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScoreBreakdown'
+  /templates:
+    get:
+      summary: 列出可用模板
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DimensionWeight'
+    post:
+      summary: 创建模板
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DimensionWeight'
+      responses:
+        '201':
+          description: 已创建
+    put:
+      summary: 更新模板（校准）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DimensionWeight'
+      responses:
+        '200':
+          description: 已更新
+components:
+  schemas:
+    CandidateProfile:
+      type: object
+      properties:
+        name: { type: string }
+        languages: { type: array, items: { type: string, enum: [zh, en] } }
+        skills:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              level: { type: string }
+              evidenceRef: { type: string }
+        projects:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              description: { type: string }
+              skillsUsed: { type: array, items: { type: string } }
+              evidenceRef: { type: string }
+        education:
+          type: array
+          items:
+            type: object
+            properties:
+              degree: { type: string }
+              school: { type: string }
+              year: { type: integer }
+        certificates:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              issuer: { type: string }
+              year: { type: integer }
+              evidenceRef: { type: string }
+        openSource:
+          type: array
+          items:
+            type: object
+            properties:
+              repo: { type: string }
+              contributionType: { type: string }
+              link: { type: string }
+        assessments:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              score: { type: number }
+              date: { type: string, format: date }
+    JobRequirement:
+      type: object
+      properties:
+        title: { type: string }
+        hardSkills:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              required: { type: boolean }
+              weight: { type: number }
+        softSkills:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              required: { type: boolean }
+              weight: { type: number }
+        fitCriteria:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              required: { type: boolean }
+              weight: { type: number }
+    DimensionWeight:
+      type: object
+      properties:
+        hardSkillsWeight: { type: number }
+        softSkillsWeight: { type: number }
+        fitWeight: { type: number }
+        itemOverrides:
+          type: array
+          items:
+            type: object
+            properties:
+              itemId: { type: string }
+              weight: { type: number }
+        templateVersion: { type: string }
+        governance:
+          type: object
+          properties:
+            owner: { type: string }
+            scope: { type: string, enum: [org, team] }
+            createdAt: { type: string, format: date-time }
+    ScoreBreakdown:
+      type: object
+      properties:
+        totalScore: { type: number }
+        dimensionScores:
+          type: object
+          properties:
+            hardSkills: { type: number }
+            softSkills: { type: number }
+            fit: { type: number }
+        itemScores:
+          type: array
+          items:
+            type: object
+            properties:
+              itemId: { type: string }
+              score: { type: number }
+              evidenceRef: { type: string }
+              confidence: { type: string, enum: [strong, weak, unknown] }
+              hit: { type: boolean }
+        missingItems:
+          type: array
+          items:
+            type: object
+            properties:
+              itemId: { type: string }
+              required: { type: boolean }
+        generatedAt: { type: string, format: date-time }
+        templateVersion: { type: string }
+        explanationRefs:
+          type: array
+          items:
+            type: object
+            properties:
+              itemId: { type: string }
+              quote: { type: string }
+              location: { type: string }

@@ -1,50 +1,69 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: 0.0.0 → 1.0.0
+- Modified principles:
+  • 代码质量（不可协商）
+  • 测试标准
+  • 用户体验一致性
+  • 性能要求
+  • 可维护性与版本治理
+- Added sections:
+  • 附加约束与性能标准
+  • 开发流程与质量门禁
+- Templates requiring updates:
+  • .specify/templates/plan-template.md ✅ 对齐检查通过（无需改动）
+  • .specify/templates/spec-template.md ✅ 对齐检查通过（无需改动）
+  • .specify/templates/tasks-template.md ✅ 对齐检查通过（无需改动）
+- Deferred TODOs:
+  • RATIFICATION_DATE：初次采纳日期未知，待补充
+-->
 
-## Core Principles
+# 项目宪章
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+## 核心原则
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### 代码质量（不可协商）
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+所有代码必须保持可读、可维护与安全。统一使用约定的编码规范与静态检查工具；严格执行代码评审；避免重复与死代码；模块职责清晰，接口稳定；对潜在安全风险进行基线防护（输入校验、错误处理、日志脱敏、密钥不入仓）。技术债务需记录并限制在可控范围内。
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### 测试标准
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+以测试驱动为准则推进。最小可行单元应具备可测试性；区分单元/集成/端到端测试；关键路径必须具备高覆盖率与回归用例；在持续集成中强制执行测试门禁，测试失败不得合并；测试数据与夹具可复用、可读、与场景绑定；追求稳定性与可诊断性。
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### 用户体验一致性
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+采用统一的设计系统与组件库；交互、反馈与错误样式保持一致；遵循可访问性要求（语义、对比度、键盘可达性）；国际化与本地化规则一致；兼容常见运行环境，避免非必要的环境特例；用户路径与文案风格统一。
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### 性能要求
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+建立性能预算并纳入质量门禁。对渲染时延、交互响应、内存与资源占用设定目标与告警阈值；优化关键路径与首屏/首交互；按需加载与缓存策略；监控性能指标与回归；避免过度抽象与不必要的依赖。
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+### 可维护性与版本治理
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+采用语义化版本控制；对破坏性变更提供迁移方案与明确变更日志；公共接口与契约稳定演进；文档与示例随版本同步更新；依赖升级遵循可控节奏与回滚策略。
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+## 附加约束与性能标准
+
+- 代码规范：统一格式化、静态检查与提交前校验；主分支保持可发布状态
+- 安全与合规：最小权限原则、敏感信息脱敏、第三方依赖安全扫描
+- 性能预算示例：关键交互 p95 响应 < 200ms；渲染关键路径 p95 < 1.5s；资源占用与体积有明确上限并随版本评估
+- 可观测性：关键操作与错误具备结构化日志与必要的追踪；诊断信息不泄露敏感数据
+
+## 开发流程与质量门禁
+
+- 需求到实现遵循“规格 → 计划 → 任务 → 交付”的闭环文档
+- 持续集成包含：格式/静态检查、测试套件、性能基准（关键场景）、构建校验
+- 代码评审关注：可读性、耦合度、边界与错误处理、测试充分性、性能影响
+- 发版要求：通过质量门禁与文档更新；若包含破坏性变更，需附迁移指南
+
+## 治理
+
+- 本宪章优先于其他实践；违反需记录并经批准
+- 宪章修订需给出变更说明、影响评估与迁移策略
+- 版本策略：
+  - MAJOR：不兼容的原则或治理变更
+  - MINOR：新增原则或显著扩展
+  - PATCH：文字澄清与非语义性修订
+- 合规审查在评审与发布阶段执行；重大偏离需制定整改计划
+
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): 初次采纳日期未知 | **Last Amended**: 2025-12-30
